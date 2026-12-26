@@ -1,0 +1,26 @@
+name: YTStudio
+options:
+  bundleIdPrefix: com.mraarif
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1"
+    SUPPORTS_MACCATALYST: NO
+targets:
+  YTStudio:
+    type: application
+    platform: iOS
+    sources:
+      - path: YTStudio
+    settings:
+      base:
+        INFOPLIST_FILE: YTStudio/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.mraarif.ytstudio
+        PRODUCT_NAME: YT Studio
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
