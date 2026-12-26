@@ -19,6 +19,9 @@ jobs:
       - name: Generate Xcode project
         run: xcodegen generate
 
+      - name: Show Xcode version
+        run: xcodebuild -version
+
       - name: Build unsigned iOS app
         run: |
           xcodebuild \
@@ -26,6 +29,7 @@ jobs:
             -scheme YTStudio \
             -configuration Release \
             -sdk iphoneos \
+            -destination "generic/platform=iOS" \
             -derivedDataPath build \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
@@ -34,10 +38,18 @@ jobs:
 
       - name: Package IPA
         run: |
+          set -euo pipefail
+          APP_PATH=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
+          echo "Found app bundle: $APP_PATH"
+          if [ -z "$APP_PATH" ]; then
+            echo "ERROR: .app bundle not found"
+            exit 1
+          fi
           mkdir -p Payload
-          cp -r "build/Build/Products/Release-iphoneos/YT Studio.app" Payload/
+          cp -r "$APP_PATH" Payload/
           zip -r YTStudio-iOS.ipa Payload
           rm -rf Payload
+          ls -lh YTStudio-iOS.ipa
 
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
