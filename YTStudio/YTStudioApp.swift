@@ -8,7 +8,10 @@ struct YTStudioApp: App {
         WindowGroup {
             ContentView()
                 .environmentObject(viewModel)
-                .preferredColorScheme(viewModel.isDarkMode ? .dark : .light)
+                .preferredColorScheme(
+                    viewModel.appearanceTheme == "Dark theme" ? .dark :
+                        (viewModel.appearanceTheme == "Light theme" ? .light : nil)
+                )
         }
     }
 }
