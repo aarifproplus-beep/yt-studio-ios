@@ -2,7 +2,7 @@ import Foundation
 
 enum YouTubeChannelImporter {
     static func normalizeChannelURL(_ raw: String) -> String {
-        var clean = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        let clean = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if clean.isEmpty { return "" }
         if clean.hasPrefix("@") {
             return "https://www.youtube.com/\(clean)"

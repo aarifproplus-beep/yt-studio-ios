@@ -7,6 +7,7 @@ struct CommentsTab: View {
     @State private var menuComment: CommentItem? = nil
 
     var body: some View {
+        Group {
         if vm.isViewingAllComments {
             VStack(spacing: 0) {
                 HStack {
@@ -135,6 +136,7 @@ struct CommentsTab: View {
                 .padding(.top, 12)
                 .padding(.bottom, 30)
             }
+        }
         }
         .sheet(item: $replyingTo) { comment in
             NavigationStack {
